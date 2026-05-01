@@ -39,7 +39,7 @@ export default function TransactionsPreview() {
             <div className="flex-1 min-w-0">
               <p className="text-[15px] font-semibold text-[#163300] truncate">{t.party}</p>
               <p className="text-[13px] text-[#6f6f6f] mt-0.5">
-                {t.detail}{t.dateGroup !== 'In progress' ? ` · ${t.dateGroup}` : ''}
+                {t.detail}{t.dateGroup !== 'In progress' ? ` · ${t.date}` : ''}
               </p>
             </div>
             <div className="text-right">

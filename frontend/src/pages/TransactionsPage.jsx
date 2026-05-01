@@ -99,7 +99,9 @@ export default function TransactionsPage() {
               key={t.id}
               className="grid grid-cols-[140px_1fr_120px_180px_24px] items-center px-6 py-4 hover:bg-[#fafaf8] cursor-pointer border-b border-[#f0f0ee] last:border-b-0 transition-colors"
             >
-              <span className="text-[14px] text-[#3e4242]">{idx === 0 ? group : ''}</span>
+              <span className="text-[14px] text-[#3e4242]">
+                {idx === 0 ? (group === 'In progress' ? 'In progress' : t.date) : ''}
+              </span>
               <div className="flex items-center gap-3 min-w-0">
                 <IconForType type={t.type} />
                 <div className="min-w-0">

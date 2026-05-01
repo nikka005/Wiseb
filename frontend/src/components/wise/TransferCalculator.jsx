@@ -26,8 +26,8 @@ export default function TransferCalculator() {
   });
   const path = points.map((p, i) => (i === 0 ? `M ${p[0]} ${p[1]}` : `L ${p[0]} ${p[1]}`)).join(' ');
 
-  // Tooltip pinned to Apr 15
-  const tooltipIndex = chart.findIndex((d) => d.date === 'Apr 15');
+  // Tooltip pinned to 15 Apr 2026
+  const tooltipIndex = chart.findIndex((d) => d.date === '15 Apr 2026');
   const tooltipPt = points[tooltipIndex] || points[0];
 
   const yLabels = [max, (min + max) / 2, min].map((v) => v.toFixed(2));
@@ -63,7 +63,7 @@ export default function TransferCalculator() {
                 {/* tooltip box */}
                 <g transform={`translate(${tooltipPt[0] - 50}, ${tooltipPt[1] - 50})`}>
                   <rect width="100" height="38" rx="6" fill="white" stroke="#eaeaea" />
-                  <text x="50" y="15" textAnchor="middle" fontSize="10" fill="#6f6f6f">Apr 15</text>
+                  <text x="50" y="15" textAnchor="middle" fontSize="10" fill="#6f6f6f">15 Apr 2026</text>
                   <text x="50" y="30" textAnchor="middle" fontSize="11" fontWeight="600" fill="#163300">67.6803 INR</text>
                 </g>
               </svg>
@@ -75,8 +75,8 @@ export default function TransferCalculator() {
               </div>
             </div>
             <div className="flex justify-between text-[12px] text-[#6f6f6f] mt-1 px-1">
-              <span>Mar 30</span>
-              <span>Today</span>
+              <span>30 Mar 2026</span>
+              <span>29 Apr 2026</span>
             </div>
             <button className="mt-4 inline-flex items-center gap-2 bg-[#f1f1ee] hover:bg-[#e7e7e3] rounded-full px-3.5 py-2 text-[13px] font-medium text-[#163300] transition-colors">
               <Bell className="w-4 h-4" strokeWidth={1.8} />
