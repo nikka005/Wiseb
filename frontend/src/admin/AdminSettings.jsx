@@ -61,12 +61,12 @@ export default function AdminSettings() {
 
   return (
     <div className="max-w-3xl">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">Account Settings</h1>
+      <div className="mb-5 sm:mb-6">
+        <h1 className="text-xl sm:text-2xl font-bold">Account Settings</h1>
         <p className="text-sm text-[#9aa0aa] mt-1">Edit company info, balance, and the Earn pill.</p>
       </div>
 
-      <div className="bg-[#161922] border border-[#262a36] rounded-2xl p-6 space-y-5">
+      <div className="bg-[#161922] border border-[#262a36] rounded-2xl p-4 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field label="Company / Account name">
             <Input value={data.company_name || ''} onChange={(e) => onChange('company_name', e.target.value)} />
@@ -76,7 +76,7 @@ export default function AdminSettings() {
           </Field>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
           <Field label="Total balance">
             <Input type="number" step="0.01" value={data.total_balance ?? 0} onChange={(e) => onChange('total_balance', e.target.value)} />
           </Field>

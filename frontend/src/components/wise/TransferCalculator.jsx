@@ -44,10 +44,10 @@ export default function TransferCalculator() {
   };
 
   return (
-    <div className="mt-10">
-      <h2 className="text-[22px] font-bold text-[#163300] tracking-tight mb-3">Transfer calculator</h2>
-      <div className="bg-white border border-[#eaeaea] rounded-2xl p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="mt-8 sm:mt-10">
+      <h2 className="text-[20px] sm:text-[22px] font-bold text-[#163300] tracking-tight mb-3">Transfer calculator</h2>
+      <div className="bg-white border border-[#eaeaea] rounded-2xl p-4 sm:p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {/* Chart side */}
           <div>
             <p className="text-[15px] text-[#163300] font-semibold mb-2">

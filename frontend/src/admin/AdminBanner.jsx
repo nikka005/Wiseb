@@ -33,11 +33,11 @@ export default function AdminBanner() {
 
   return (
     <div className="max-w-2xl">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">Update Banner</h1>
+      <div className="mb-5 sm:mb-6">
+        <h1 className="text-xl sm:text-2xl font-bold">Update Banner</h1>
         <p className="text-sm text-[#9aa0aa] mt-1">The yellow banner shown above the transactions list.</p>
       </div>
-      <div className="bg-[#161922] border border-[#262a36] rounded-2xl p-6 space-y-5">
+      <div className="bg-[#161922] border border-[#262a36] rounded-2xl p-4 sm:p-6 space-y-5">
         <div>
           <label className="text-xs uppercase tracking-wider text-[#6b7280] font-medium">Banner text</label>
           <textarea
