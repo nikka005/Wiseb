@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useData } from '../../lib/dataContext';
 
 export default function UpdateBanner() {
+  const { settings } = useData();
   const [open, setOpen] = useState(true);
-  if (!open) return null;
+
+  useEffect(() => {
+    setOpen(Boolean(settings?.banner_visible));
+  }, [settings?.banner_visible]);
+
+  if (!open || !settings?.banner_visible) return null;
   return (
     <div className="mt-6 bg-[#f1f1ee] rounded-2xl px-5 py-4 flex items-center gap-4 relative">
       <div aria-hidden className="shrink-0">
@@ -14,11 +21,9 @@ export default function UpdateBanner() {
         </svg>
       </div>
       <div className="flex-1">
-        <p className="text-[14px] text-[#163300]">
-          We've updated how Wise looks and works.
-        </p>
+        <p className="text-[14px] text-[#163300]">{settings.banner_text}</p>
         <button className="text-[14px] font-semibold text-[#163300] underline underline-offset-2 hover:no-underline">
-          Find out more
+          {settings.banner_link_text || 'Find out more'}
         </button>
       </div>
       <button

@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import Layout from '../components/wise/Layout';
-import { transactions } from '../mock';
 import { formatMoney } from '../lib/wiseUtils';
-import { ArrowLeft, ArrowDown, RefreshCw, ChevronRight, Search, SlidersHorizontal, Download, FileBarChart2, Paperclip } from 'lucide-react';
+import { ArrowLeft, ArrowDown, ArrowUp, RefreshCw, ChevronRight, Search, SlidersHorizontal, Download, FileBarChart2, Paperclip } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useData } from '../lib/dataContext';
 
 const groupOrder = ['In progress', 'Today', 'Yesterday', 'This week', 'Earlier'];
 
@@ -12,6 +12,13 @@ const IconForType = ({ type }) => {
     return (
       <div className="w-9 h-9 rounded-full bg-[#f1f1ee] flex items-center justify-center">
         <RefreshCw className="w-4 h-4 text-[#3e4242]" strokeWidth={1.8} />
+      </div>
+    );
+  }
+  if (type === 'sent') {
+    return (
+      <div className="w-9 h-9 rounded-full bg-[#f1f1ee] flex items-center justify-center">
+        <ArrowUp className="w-4 h-4 text-[#3e4242]" strokeWidth={1.8} />
       </div>
     );
   }
@@ -25,22 +32,29 @@ const IconForType = ({ type }) => {
 export default function TransactionsPage() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { transactions } = useData();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return transactions;
-    return transactions.filter(
+    if (!q) return transactions || [];
+    return (transactions || []).filter(
       (t) => t.party.toLowerCase().includes(q) || t.detail.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, transactions]);
 
   const grouped = useMemo(() => {
     const map = {};
     filtered.forEach((t) => {
-      if (!map[t.dateGroup]) map[t.dateGroup] = [];
-      map[t.dateGroup].push(t);
+      const g = t.date_group || 'Earlier';
+      if (!map[g]) map[g] = [];
+      map[g].push(t);
     });
-    return groupOrder.filter((g) => map[g]).map((g) => ({ group: g, items: map[g] }));
+    const ordered = groupOrder.filter((g) => map[g]).map((g) => ({ group: g, items: map[g] }));
+    // include any unknown groups at the end
+    Object.keys(map).forEach((g) => {
+      if (!groupOrder.includes(g)) ordered.push({ group: g, items: map[g] });
+    });
+    return ordered;
   }, [filtered]);
 
   return (
@@ -80,7 +94,6 @@ export default function TransactionsPage() {
       </div>
 
       <div className="bg-white border border-[#eaeaea] rounded-2xl overflow-hidden">
-        {/* table header */}
         <div className="grid grid-cols-[140px_1fr_120px_180px_24px] items-center px-6 py-3 text-[13px] font-medium text-[#6f6f6f] border-b border-[#eaeaea]">
           <span>Date</span>
           <span>Details</span>
