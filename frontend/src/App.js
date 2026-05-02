@@ -11,6 +11,7 @@ import AdminCurrencies from "./admin/AdminCurrencies";
 import AdminTransactions from "./admin/AdminTransactions";
 import AdminBanner from "./admin/AdminBanner";
 import RequireAuth from "./admin/RequireAuth";
+import InstallPWA from "./components/InstallPWA";
 
 function PublicSite() {
   return (
@@ -58,6 +59,7 @@ function App() {
           {/* Public site */}
           <Route path="/*" element={<PublicSite />} />
         </Routes>
+        <InstallPWA />
       </BrowserRouter>
     </div>
   );
