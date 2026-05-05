@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import WiseLogo from './WiseLogo';
+import InstallPWA from './InstallPWA';
 import { Menu } from 'lucide-react';
 
 export default function Layout({ children }) {
@@ -55,7 +56,7 @@ export default function Layout({ children }) {
             <Menu className="w-5 h-5 text-[#163300]" />
           </button>
           <Link to="/"><WiseLogo size={22} /></Link>
-          <div className="w-9" />
+          <InstallPWA variant="icon" />
         </div>
 
         <Topbar />

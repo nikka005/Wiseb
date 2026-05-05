@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useData } from '../../lib/dataContext';
+import InstallPWA from './InstallPWA';
 
 export default function Topbar() {
   const { settings } = useData();
@@ -15,6 +16,7 @@ export default function Topbar() {
 
   return (
     <div className="flex items-center justify-end gap-2 sm:gap-3 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-wrap">
+      <div className="hidden lg:inline-flex"><InstallPWA variant="pill" /></div>
       <button className="flex items-center gap-2 bg-[#9fe870] hover:bg-[#8fd862] text-[#163300] font-semibold text-xs sm:text-sm rounded-full px-3 sm:px-4 py-2 transition-colors whitespace-nowrap">
         <span>Earn {earnSym}{earnAmount}</span>
       </button>
