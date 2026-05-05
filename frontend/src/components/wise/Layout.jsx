@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
-import WiseLogo from './WiseLogo';
 import InstallPWA from './InstallPWA';
-import { Menu } from 'lucide-react';
+import BottomTabBar from './BottomTabBar';
+import { Bell, User } from 'lucide-react';
+import { useData } from '../../lib/dataContext';
 
 export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { settings } = useData();
+  const initials = settings?.initials || 'RL';
 
   // Close drawer on route change
   useEffect(() => {
@@ -29,7 +33,7 @@ export default function Layout({ children }) {
         <Sidebar />
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer (kept for "Manage" tab on mobile) */}
       <div
         className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-200 ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -46,24 +50,42 @@ export default function Layout({ children }) {
       </div>
 
       <main className="flex-1 min-w-0">
-        {/* Mobile header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#eaeaea] lg:hidden bg-white sticky top-0 z-30">
+        {/* Mobile header — avatar (left) | bell + install (right) */}
+        <div
+          className="flex items-center justify-between px-4 py-3 lg:hidden bg-white sticky top-0 z-30"
+          data-testid="mobile-header"
+        >
+          <button
+            onClick={() => navigate('/profile')}
+            className="w-9 h-9 rounded-full bg-[#163300] text-white flex items-center justify-center text-xs font-semibold hover:opacity-90"
+            aria-label="Profile"
+            data-testid="mobile-avatar"
+          >
+            {initials}
+            <span className="sr-only"><User /></span>
+          </button>
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setOpen(true)}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f4f4f2]"
-              aria-label="Open menu"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f4f4f2] relative"
+              aria-label="Notifications"
+              data-testid="mobile-bell"
             >
-              <Menu className="w-5 h-5 text-[#163300]" />
+              <Bell className="w-5 h-5 text-[#163300]" strokeWidth={1.8} />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#ff5b5b]" />
             </button>
-            <Link to="/" className="flex items-center"><WiseLogo size={22} /></Link>
+            <InstallPWA variant="icon" />
           </div>
-          <InstallPWA variant="icon" />
         </div>
 
-        <Topbar />
-        <div className="px-4 sm:px-6 lg:px-8 pb-20 max-w-[1280px]">{children}</div>
+        {/* Desktop topbar (hidden on mobile) */}
+        <div className="hidden lg:block">
+          <Topbar />
+        </div>
+
+        <div className="px-4 sm:px-6 lg:px-8 pb-24 lg:pb-20 max-w-[1280px]">{children}</div>
       </main>
+
+      <BottomTabBar />
     </div>
   );
 }

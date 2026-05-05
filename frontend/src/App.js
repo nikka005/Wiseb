@@ -19,6 +19,10 @@ function PublicSite() {
         <Route path="/" element={<HomePage />} />
         <Route path="/transactions" element={<TransactionsPage />} />
         <Route path="/cards" element={<PlaceholderPage title="Cards" />} />
+        <Route path="/send" element={<PlaceholderPage title="Send money" />} />
+        <Route path="/recipients" element={<PlaceholderPage title="Recipients" />} />
+        <Route path="/manage" element={<PlaceholderPage title="Manage" />} />
+        <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
         <Route path="/team" element={<PlaceholderPage title="Team" />} />
         <Route path="/payments/scheduled" element={<PlaceholderPage title="Scheduled" />} />
         <Route path="/payments/direct-debits" element={<PlaceholderPage title="Direct Debits" />} />
