@@ -48,14 +48,16 @@ export default function Layout({ children }) {
       <main className="flex-1 min-w-0">
         {/* Mobile header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-[#eaeaea] lg:hidden bg-white sticky top-0 z-30">
-          <button
-            onClick={() => setOpen(true)}
-            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f4f4f2]"
-            aria-label="Open menu"
-          >
-            <Menu className="w-5 h-5 text-[#163300]" />
-          </button>
-          <Link to="/"><WiseLogo size={22} /></Link>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setOpen(true)}
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f4f4f2]"
+              aria-label="Open menu"
+            >
+              <Menu className="w-5 h-5 text-[#163300]" />
+            </button>
+            <Link to="/" className="flex items-center"><WiseLogo size={22} /></Link>
+          </div>
           <InstallPWA variant="icon" />
         </div>
 
